@@ -180,3 +180,22 @@ footer {
 .outil b { color: var(--corail); font-size: 1.05rem; }
 .outil .lettrine { width: 96px; height: 96px; flex: none; display: grid; place-items: center; font-size: 2.6rem;
                    color: var(--nuit); background: var(--papier); border-radius: 3px; }
+
+/* Vitrine : derniers ajouts */
+.vitrine { padding-top: 3.5rem; }
+.vedette { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2rem; align-items: center;
+           background: #fff; border: 1px solid var(--filet); border-left: 4px solid var(--corail);
+           padding: 1.5rem; color: var(--encre); text-decoration: none; transition: box-shadow .2s; }
+.vedette:hover { box-shadow: 0 6px 24px rgba(31,36,48,.10); }
+.vedette img { width: 100%; height: auto; border-radius: 4px; }
+.vedette h3 { font-size: 1.6rem; font-weight: 500; margin: .1rem 0 .7rem; }
+.vedette p { margin: 0 0 .8rem; }
+.vedette .note { font-size: .9rem; color: var(--gris); }
+.vedette:hover .bouton { background: var(--corail); }
+.date { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--corail); margin: 0 0 .3rem; }
+.breves { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.breve { background: #fff; border: 1px solid var(--filet); padding: 1rem 1.2rem; color: var(--encre); text-decoration: none; }
+.breve:hover { border-color: var(--corail); }
+.breve p { margin: 0; font-size: .95rem; }
+.breve p.date { margin-bottom: .3rem; font-size: .75rem; }
+@media (max-width: 700px) { .vedette { grid-template-columns: 1fr; } .vedette img { max-width: 18rem; margin: 0 auto; } }
