@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractal Hyper-Trees — JJ SALONE</title>
+<meta name="description" content="Programme de recherche Fractal Hyper-Trees (FHT) : hypergraphes hiérarchiques, combinatoire et géométrie spectrale finie. JJ SALONE, Université des Antilles.">
+<meta name="author" content="JJ SALONE">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en/">
+</head>
+<body>
+
+<header class="hero" id="accueil">
+  <nav class="menu" aria-label="Menu principal">
+    <a class="marque" href="#accueil">FHT</a>
+    <ul>
+      <li><a href="#programme">Le programme</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#auteur">L'auteur</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="langue" href="en/" hreflang="en" lang="en">English</a></li>
+    </ul>
+  </nav>
+  <div class="hero-texte">
+    <p class="surtitre">Programme de recherche</p>
+    <h1>Fractal Hyper-Trees</h1>
+    <p class="accroche">Des hypergraphes hiérarchiques, leur combinatoire,<br>et ce que leur structure impose.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="programme" class="bloc">
+  <h2>Le programme</h2>
+  <p>Un <em>Fractal Hyper-Tree</em> (FHT) est un hypergraphe organisé en niveaux. Chaque niveau est formé de clutters connexes disjoints, et chaque arête contient strictement les composants de niveau inférieur qu'elle rencontre. Les clutters connexes et les hiérarchies de Schröder en sont les deux cas extrêmes.</p>
+  <p>Ces objets sont discrets. On les dénombre, on les décompose, on les transforme par des morphismes élémentaires. On étudie leurs groupes d'automorphismes et les algèbres qu'ils portent.</p>
+  <p>La question qui guide le programme est simple à poser. Jusqu'où une structure purement combinatoire peut-elle porter, sans rien plaquer de l'extérieur, les objets de la géométrie spectrale finie ? Le premier article donne un premier élément de réponse : pour les FHT dont le groupe d'automorphismes est 𝔖<sub>4</sub>, l'algèbre de groupe réelle tordue par le caractère signe est ℂ ⊕ ℍ ⊕ M<sub>3</sub>(ℂ), l'algèbre finie de la description du Modèle standard par Connes.</p>
+
+  <div class="principes">
+    <div>
+      <h3>Discret d'abord</h3>
+      <p>Les invariants vivent dans ℤ, ℚ ou des structures finies. Le continu n'intervient que là où il est indispensable.</p>
+    </div>
+    <div>
+      <h3>Statuts explicites</h3>
+      <p>Chaque énoncé porte son statut : démontré, calculé, conjecturé, posé.</p>
+    </div>
+    <div>
+      <h3>Calculs déposés</h3>
+      <p>Tous les codes et les données sont publics, avec la nature de chaque calcul (exhaustif, échantillonné, exact, numérique).</p>
+    </div>
+  </div>
+</section>
+
+<section id="articles" class="bloc">
+  <h2>Articles</h2>
+
+  <article class="fiche">
+    <p class="numero">I</p>
+    <div>
+      <h3>Fractal Hyper-Trees I. Combinatorial foundations: definition, enumeration, invariants, morphisms and the algebra ℂ ⊕ ℍ ⊕ M<sub>3</sub>(ℂ)</h3>
+      <p class="meta">JJ SALONE · arXiv, septembre 2026 (v2 en novembre 2026) · math.CO</p>
+      <p>Définition des FHT, décomposition unique en enfants et hôte, récurrence exacte et équation d'espèces (1, 1, 4, 23, 231, 16947, 490083358, exacts jusqu'à neuf sommets), morphismes intérieurs, groupes d'automorphismes et algèbre ℂ ⊕ ℍ ⊕ M<sub>3</sub>(ℂ).</p>
+      <p class="liens">
+        <a href="https://arxiv.org/abs/2609.19895">arXiv:2609.19895</a>
+        <a href="https://github.com/SaloneJJ/FHT-Structures-and-Sperner-Enumerations">Code (GitHub)</a>
+        <a href="https://doi.org/10.5281/zenodo.22163670">Archive Zenodo</a>
+      </p>
+    </div>
+  </article>
+
+  <p class="a-venir">Les articles suivants de la série sont en préparation. Ils seront signalés ici après leur dépôt.</p>
+</section>
+
+<section id="auteur" class="bloc auteur">
+  <img src="assets/portrait.png" alt="Portrait de JJ SALONE" width="283" height="421">
+  <div>
+    <h2>L'auteur</h2>
+    <p><strong>JJ SALONE</strong>, maître de conférences en mathématiques appliquées à l'Université des Antilles (CRREF).</p>
+    <p>Ingénieur de l'École Supérieure d'Optique, agrégé de mathématiques et de physique. Il a travaillé sur les lasers au centre de recherche de Hamamatsu Photonics (Japon), puis sur la modélisation des systèmes complexes et en ethnomathématiques. Le programme FHT marque son retour à la physique théorique.</p>
+    <p class="liens">
+      <a href="https://cv.hal.science/jjsan">CV et publications sur HAL</a>
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="bloc contact">
+  <h2>Contact</h2>
+  <p>Questions, remarques, critiques : elles sont bienvenues.</p>
+  <p><a class="bouton" href="mailto:jean-jacques.salone@univ-antilles.fr?subject=Fractal%20Hyper-Trees">Écrire un courriel</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>JJ SALONE, FHT 2026 · Université des Antilles, Guadeloupe · Page mise à jour le 28 novembre 2026</p>
+</footer>
+
+</body>
+</html>
