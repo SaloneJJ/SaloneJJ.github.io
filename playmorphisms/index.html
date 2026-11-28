@@ -6,7 +6,7 @@
 <title>PlayMorphisms — Fractal Hyper-Trees</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
 <style>
-  #attente { font: 17px/1.6 "Iowan Old Style", Palatino, Georgia, serif; color: #1f2430;
+  #attente { position: fixed; inset: 0; z-index: 1000; background: #fbf8f4; padding-top: 18vh !important; margin: 0 auto !important; font: 17px/1.6 "Iowan Old Style", Palatino, Georgia, serif; color: #1f2430;
              max-width: 34rem; margin: 18vh auto; padding: 0 1.5rem; text-align: center; }
   #attente img { width: 140px; opacity: .85; }
   #attente small { color: #5b6170; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
@@ -36,7 +36,7 @@ mount(
   document.getElementById("root"),
 );
 const obs = new MutationObserver(() => {
-  if (document.querySelector("#root [data-testid]")) { document.getElementById("attente").remove(); obs.disconnect(); }
+  if ([...document.querySelectorAll("#root h1")].some(h => h.textContent.includes("PlayMorphisms"))) { document.getElementById("attente").remove(); obs.disconnect(); }
 });
 obs.observe(document.getElementById("root"), { childList: true, subtree: true });
 </script>
