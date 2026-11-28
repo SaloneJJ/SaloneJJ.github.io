@@ -168,3 +168,4 @@ footer {
 /* Choix de langue */
 .menu ul a.langue { border: 1px solid rgba(255,255,255,.7); padding: .1rem .55rem; border-radius: 3px; }
 .menu ul a.langue:hover { border-bottom: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.15); }
+@media (max-width: 700px) { .accroche br { display: none; } }
