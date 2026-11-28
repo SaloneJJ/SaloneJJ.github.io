@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayMorphisms — Fractal Hyper-Trees</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
+<style>
+  #attente { font: 17px/1.6 "Iowan Old Style", Palatino, Georgia, serif; color: #1f2430;
+             max-width: 34rem; margin: 18vh auto; padding: 0 1.5rem; text-align: center; }
+  #attente img { width: 140px; opacity: .85; }
+  #attente small { color: #5b6170; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div id="attente">
+  <img src="vignette.png" alt="">
+  <p><b>PlayMorphisms</b> se charge dans votre navigateur…<br>
+  <small>Le premier chargement prend une vingtaine de secondes (Python et matplotlib sont installés localement), les suivants sont plus rapides.<br>
+  <i>Loading in your browser: about twenty seconds the first time.</i></small></p>
+</div>
+<div id="root"></div>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+const ici = new URL(".", location.href).href;
+mount(
+  {
+    requirements: ["matplotlib"],
+    entrypoint: "app.py",
+    files: {
+      "app.py": { url: ici + "app.py" },
+      "V0_FHT_PlayMorphisms.py": { url: ici + "V0_FHT_PlayMorphisms.py" },
+      "catalogue_v5.json": { url: ici + "catalogue_v5.json" },
+    },
+  },
+  document.getElementById("root"),
+);
+const obs = new MutationObserver(() => {
+  if (document.querySelector("#root [data-testid]")) { document.getElementById("attente").remove(); obs.disconnect(); }
+});
+obs.observe(document.getElementById("root"), { childList: true, subtree: true });
+</script>
+</body>
+</html>
