@@ -13,12 +13,19 @@ import matplotlib.pyplot as plt
 import streamlit as st
 import V0_FHT_PlayMorphisms as P
 
+S = st.session_state
+if "lang" not in S:                                   # langue : ?lang=en dans l'adresse, sinon francais
+    try:
+        S.lang = "en" if str(st.query_params.get("lang", "fr")).lower().startswith("en") else "fr"
+    except Exception:
+        S.lang = "fr"
 st.set_page_config(page_title="PlayMorphisms — Fractal Hyper-Trees", page_icon="🌳", layout="wide")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
     "fr": dict(
-        titre="PlayMorphisms", sous="Les morphismes élémentaires des Fractal Hyper-Trees, pas à pas.",
+        titre="PlayMorphisms", sous="Les morphismes élémentaires des Fractal Hyper-Trees",
+        sous2="Choisir un FHT de départ et des morphismes à gauche, puis avancer pas à pas.", bouton_langue="English",
         depart="FHT de départ", forme="Forme", cat="catalogue (v ≤ 5)", complet="graphe complet K_v",
         arete="arête unique St_v", chaine="niveau maximal (chaîne)", choix="FHT du catalogue", v="nombre de sommets v",
         morph="Morphismes tirés", etoile="agir aussi sur les descendants (versions étoilées)",
@@ -37,7 +44,8 @@ T = {
         legende="Arêtes binaires de niveau 1 : segments ; autres arêtes : formes convexes ; composante à arête unique : remplie ; "
                 "composante dont l'hôte est un graphe complet : hachurée. Une couleur par niveau."),
     "en": dict(
-        titre="PlayMorphisms", sous="The elementary morphisms of Fractal Hyper-Trees, step by step.",
+        titre="PlayMorphisms", sous="The elementary morphisms of Fractal Hyper-Trees",
+        sous2="Pick a starting FHT and morphisms on the left, then step forward.", bouton_langue="Français",
         depart="Starting FHT", forme="Shape", cat="catalogue (v ≤ 5)", complet="complete graph K_v",
         arete="single edge St_v", chaine="maximal level (chain)", choix="FHT from the catalogue", v="number of vertices v",
         morph="Morphisms drawn", etoile="also act on descendants (starred versions)",
@@ -66,8 +74,7 @@ def catalogue():
     return json.load(open(os.path.join(HERE, "catalogue_v5.json"), encoding="utf-8"))
 
 
-lang = st.sidebar.radio("Langue / Language", ["fr", "en"], horizontal=True,
-                        format_func=lambda x: "Français" if x == "fr" else "English")
+lang = S.lang
 t = T[lang]
 CAT = catalogue()
 
@@ -75,23 +82,23 @@ st.sidebar.markdown(f"[{t['retour']}]({t['site']})")
 st.sidebar.header(t["depart"])
 forme = st.sidebar.selectbox(t["forme"], ["catalogue", "complete", "edge", "max"],
                              format_func=lambda k: {"catalogue": t["cat"], "complete": t["complet"],
-                                                    "edge": t["arete"], "max": t["chaine"]}[k])
+                                                    "edge": t["arete"], "max": t["chaine"]}[k], key="forme")
 if forme == "catalogue":
     ids = [c["id"] for c in CAT]
     fid = st.sidebar.selectbox(t["choix"], ids, index=ids.index("F_30"),
-                               format_func=lambda i: "%s  (v = %d, N = %d)" % (i, CAT[ids.index(i)]["v"], CAT[ids.index(i)]["N"]))
+                               format_func=lambda i: "%s  (v = %d, N = %d)" % (i, CAT[ids.index(i)]["v"], CAT[ids.index(i)]["N"]), key="fid")
     cle_depart = ("catalogue", fid)
 else:
-    v = st.sidebar.slider(t["v"], 1, 10, 5)
+    v = st.sidebar.slider(t["v"], 1, 10, 5, key="v")
     cle_depart = (forme, v)
 
 st.sidebar.header(t["morph"])
 kinds = [k for k in P.KINDS if st.sidebar.checkbox(NOMS[lang][k], value=True, key="k" + k)]
-etoile = st.sidebar.checkbox(t["etoile"], value=True)
-loi = st.sidebar.radio(t["loi"], list(t["lois"]), format_func=lambda k: t["lois"][k])
+etoile = st.sidebar.checkbox(t["etoile"], value=True, key="etoile")
+loi = st.sidebar.radio(t["loi"], list(t["lois"]), format_func=lambda k: t["lois"][k], key="loi")
 mode = st.sidebar.radio(t["dispo"], ["circle", "compact"], horizontal=True,
-                        format_func=lambda k: t["cercle"] if k == "circle" else t["compact"])
-graine = st.sidebar.number_input(t["graine"], min_value=0, max_value=10**6, value=1, step=1)
+                        format_func=lambda k: t["cercle"] if k == "circle" else t["compact"], key="mode")
+graine = st.sidebar.number_input(t["graine"], min_value=0, max_value=10**6, value=1, step=1, key="graine")
 
 
 def construire(cle, mode, graine):
@@ -110,7 +117,6 @@ def construire(cle, mode, graine):
     return f, rng
 
 
-S = st.session_state
 config = (cle_depart, mode, graine)
 if S.get("config") != config:
     S.config = config
@@ -138,8 +144,17 @@ def un_pas():
     return True
 
 
-st.title(t["titre"])
-st.caption(t["sous"])
+def _basculer():
+    S.lang = "en" if S.lang == "fr" else "fr"
+
+
+h1, h2 = st.columns([6, 1])
+with h1:
+    st.markdown("<h1 style='margin-bottom:0'>%s</h1><p style='font-size:1.25rem;margin:0.1rem 0 0.2rem'>%s</p>"
+                % (t["titre"], t["sous"]), unsafe_allow_html=True)
+    st.caption(t["sous2"])
+with h2:
+    st.button("🌐 " + t["bouton_langue"], on_click=_basculer, use_container_width=True)
 c1, c2, c3, c4, _ = st.columns([1, 1, 1, 1, 3])
 if c1.button(t["un"], type="primary", use_container_width=True):
     un_pas()
