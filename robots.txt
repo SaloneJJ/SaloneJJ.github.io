@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://salonejj.github.io/sitemap.xml
